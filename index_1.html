@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DV's Design Studio — Crafting Simple Yet Stunning Designs</title>
+<meta name="description" content="DV's Design Studio helps small businesses and professionals build modern websites and LinkedIn branding."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Cabinet+Grotesk:wght@400;500;700;800;900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #080810; --bg2: #0d0d18; --surface: #111120; --surface2: #16162a;
+  --bd: rgba(255,255,255,.08); --bdh: rgba(124,106,247,.35);
+  --ink: #f0eefc; --ink2: rgba(240,238,252,.6); --ink3: rgba(240,238,252,.32);
+  --accent: #7c6af7; --accent2: #63b3ed; --accent3: #f6ad55;
+  --grad: linear-gradient(135deg,#7c6af7 0%,#63b3ed 100%);
+  --grtxt: linear-gradient(120deg,#c4b5fd 0%,#93c5fd 50%,#7c6af7 100%);
+  --r: 16px; --nh: 72px;
+}
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0 }
+html { scroll-behavior: smooth }
+body { font-family: 'Cabinet Grotesk', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.7; -webkit-font-smoothing: antialiased; overflow-x: hidden }
+a { text-decoration: none; color: inherit }
+ul { list-style: none }
+button { font-family: inherit; cursor: pointer; border: none; background: none }
+img { display: block; max-width: 100% }
+
+h1,h2,h3,h4 { line-height: 1.1; letter-spacing: -.02em }
+h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(3.2rem,7vw,6.4rem); font-weight: 300 }
+h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem,4vw,3.2rem); font-weight: 400 }
+h3 { font-size: 1.05rem; font-weight: 700 }
+p { color: var(--ink2); font-size: .98rem; line-height: 1.75 }
+.gt { background: var(--grtxt); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text }
+.W { width: min(1160px,94%); margin-inline: auto }
+section { padding-block: clamp(5rem,9vw,8rem) }
+
+/* CHIP */
+.chip { display: inline-flex; align-items: center; gap: .5rem; font-size: .68rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--accent2); border: 1px solid rgba(99,179,237,.28); background: rgba(99,179,237,.07); padding: .38rem 1rem; border-radius: 100px; margin-bottom: 1.25rem }
+.chip::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--accent2); display: block; animation: bp 2s infinite }
+@keyframes bp { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.7)} }
+.sh { text-align: center; max-width: 680px; margin: 0 auto 4rem }
+.sh p { margin-top: .8rem }
+
+/* BUTTONS */
+.btn { display: inline-flex; align-items: center; gap: .55rem; padding: .85rem 2rem; border-radius: 100px; font-size: .95rem; font-weight: 700; transition: all .25s; cursor: pointer; border: none; font-family: inherit; text-decoration: none }
+.bg { background: var(--grad); color: #fff; box-shadow: 0 4px 24px rgba(124,106,247,.38) }
+.bg:hover { transform: translateY(-2px); box-shadow: 0 8px 36px rgba(124,106,247,.55) }
+.bo { background: transparent; color: var(--ink); border: 1px solid var(--bd) }
+.bo:hover { border-color: rgba(255,255,255,.28); background: rgba(255,255,255,.05); transform: translateY(-2px) }
+
+/* NAV */
+#nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; height: var(--nh); transition: background .4s, border-color .4s }
+#nav.sc { background: rgba(8,8,16,.9); backdrop-filter: blur(20px); border-bottom: 1px solid var(--bd) }
+.nav-i { display: flex; align-items: center; justify-content: space-between; height: 100% }
+.nav-logo { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 1.3rem; display: flex; align-items: center; gap: .55rem }
+.nd { width: 8px; height: 8px; border-radius: 50%; background: var(--grad); box-shadow: 0 0 10px rgba(124,106,247,.8) }
+.nav-links { display: flex; align-items: center; gap: 2.2rem }
+.nav-links a { font-size: .87rem; font-weight: 500; color: var(--ink2); transition: color .2s }
+.nav-links a:hover,.nav-links a.active { color: var(--ink) }
+.nav-act { display: flex; align-items: center; gap: .75rem }
+.ham { display: none; flex-direction: column; gap: 5px; padding: 4px }
+.ham span { display: block; width: 24px; height: 1.5px; background: var(--ink); border-radius: 2px }
+.mob { display: none; position: fixed; inset: 0; top: var(--nh); background: var(--bg); z-index: 150; padding: 2.5rem; flex-direction: column; gap: 1.5rem; overflow-y: auto }
+.mob.open { display: flex }
+.mob a { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 600; border-bottom: 1px solid var(--bd); padding-bottom: 1.25rem; display: block }
+
+/* HERO */
+#hero { padding-top: calc(var(--nh) + 4.5rem); padding-bottom: clamp(4rem,8vw,7rem); position: relative; overflow: hidden; min-height: 100vh; display: flex; align-items: center }
+.orb { position: absolute; border-radius: 50%; filter: blur(90px); pointer-events: none; animation: od 14s ease-in-out infinite alternate }
+.o1 { width: 700px; height: 700px; background: rgba(124,106,247,.16); top: -250px; right: -200px }
+.o2 { width: 500px; height: 500px; background: rgba(99,179,237,.1); bottom: -150px; left: -150px; animation-delay: -5s }
+.o3 { width: 350px; height: 350px; background: rgba(246,173,85,.07); top: 35%; left: 38%; animation-delay: -9s }
+@keyframes od { from{transform:translate(0,0)} to{transform:translate(50px,35px)} }
+.hgrid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px); background-size: 64px 64px; mask-image: radial-gradient(ellipse 90% 90% at 50% 50%,black 0%,transparent 100%) }
+.hc { position: relative; z-index: 2; text-align: center; max-width: 980px; margin: 0 auto }
+.hbadge { display: inline-flex; align-items: center; gap: .65rem; background: rgba(255,255,255,.05); border: 1px solid var(--bd); padding: .45rem 1.25rem; border-radius: 100px; font-size: .77rem; font-weight: 600; color: var(--ink2); margin-bottom: 2rem; backdrop-filter: blur(8px) }
+.blink { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px #4ade80; animation: bl 2s infinite }
+@keyframes bl { 0%,100%{opacity:1} 50%{opacity:.2} }
+.ht { font-family: 'Cormorant Garamond', serif; font-size: clamp(3.6rem,8.5vw,7rem); font-weight: 300; line-height: 1.02; margin-bottom: 1.75rem }
+.ht em { font-style: italic; color: var(--accent2) }
+.hsub { font-size: clamp(1rem,2vw,1.18rem); color: var(--ink2); max-width: 580px; margin: 0 auto 2.75rem }
+.hbtns { display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 3.5rem }
+.hstats { display: flex; align-items: center; border: 1px solid var(--bd); border-radius: 16px; background: rgba(255,255,255,.03); backdrop-filter: blur(12px); overflow: hidden; max-width: 720px; margin: 0 auto }
+.hs { flex: 1; padding: 1.25rem 1rem; text-align: center; border-right: 1px solid var(--bd) }
+.hs:last-child { border-right: none }
+.hsn { font-family: 'Cormorant Garamond', serif; font-size: 1.95rem; font-weight: 700; display: block; background: var(--grtxt); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text }
+.hsl { font-size: .73rem; color: var(--ink3); letter-spacing: .08em; text-transform: uppercase; margin-top: .2rem }
+.scue { position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: .5rem; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink3); animation: sb 2.2s ease-in-out infinite; z-index: 2 }
+.sline { width: 1px; height: 44px; background: linear-gradient(to bottom,var(--accent),transparent) }
+@keyframes sb { 0%,100%{opacity:.4;transform:translateX(-50%) translateY(0)} 50%{opacity:.85;transform:translateX(-50%) translateY(6px)} }
+
+/* MARQUEE */
+#mq { padding-block: 0; border-top: 1px solid var(--bd); border-bottom: 1px solid var(--bd); overflow: hidden; background: var(--surface) }
+.mqt { display: flex; white-space: nowrap; animation: mqs 30s linear infinite; padding-block: .95rem }
+.mqt:hover { animation-play-state: paused }
+.mqi { display: inline-flex; align-items: center; gap: .75rem; padding-inline: 2rem; font-size: .77rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink3) }
+.mqd { color: var(--accent) }
+@keyframes mqs { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ABOUT */
+#about { background: var(--bg2) }
+.ag { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center }
+.av { position: relative; aspect-ratio: 1; max-width: 480px }
+.avm { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--surface2); border-radius: 20px; border: 1px solid var(--bd); overflow: hidden }
+.avg { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; padding: 2rem; width: 100% }
+.avt { aspect-ratio: 1; background: var(--bg); border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .45rem; font-size: .68rem; color: var(--ink3); font-weight: 700; letter-spacing: .04em; border: 1px solid var(--bd); transition: all .3s; text-transform: uppercase }
+.avt:hover { border-color: rgba(124,106,247,.4); background: rgba(124,106,247,.08); color: var(--ink2) }
+.avt .ti { font-size: 1.5rem }
+.fbadge { position: absolute; display: flex; align-items: center; gap: .65rem; background: rgba(17,17,32,.95); border: 1px solid var(--bd); border-radius: 12px; padding: .8rem 1.1rem; font-size: .82rem; font-weight: 600; white-space: nowrap; backdrop-filter: blur(12px) }
+.fb1 { bottom: -1.5rem; right: -1.5rem; animation: ff1 5s ease-in-out infinite }
+.fb2 { top: -1.5rem; left: -1.5rem; animation: ff2 6s ease-in-out infinite }
+@keyframes ff1 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+@keyframes ff2 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(8px)} }
+.fbn { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; font-weight: 700; background: var(--grtxt); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; display: block; line-height: 1 }
+.fbs { font-size: .68rem; color: var(--ink3) }
+.at h2 { margin: 1.25rem 0 }
+.at p { margin-bottom: 1.1rem }
+.pills { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.75rem }
+.pill { background: rgba(124,106,247,.1); color: var(--accent); font-size: .77rem; font-weight: 700; padding: .32rem .82rem; border-radius: 100px; border: 1px solid rgba(124,106,247,.22); transition: all .2s }
+.pill:hover { background: rgba(124,106,247,.2) }
+
+/* SERVICES */
+.svc-g { display: grid; grid-template-columns: repeat(auto-fill,minmax(320px,1fr)); gap: 1.25rem }
+.svc-c { background: var(--surface); border: 1px solid var(--bd); border-radius: var(--r); padding: 2rem; transition: all .3s; position: relative; overflow: hidden }
+.svc-c::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: var(--grad); transform: scaleX(0); transition: transform .35s; transform-origin: left }
+.svc-c:hover { border-color: var(--bdh); transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,.4) }
+.svc-c:hover::after { transform: scaleX(1) }
+.svc-ico { width: 52px; height: 52px; border-radius: 14px; background: rgba(124,106,247,.1); border: 1px solid rgba(124,106,247,.18); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 1.5rem; transition: all .3s }
+.svc-c:hover .svc-ico { background: rgba(124,106,247,.2); border-color: rgba(124,106,247,.4) }
+.svc-c h3 { margin-bottom: .5rem }
+.svc-c p { font-size: .9rem }
+.svc-link { display: inline-flex; align-items: center; gap: .4rem; font-size: .8rem; font-weight: 700; color: var(--ink3); margin-top: 1.2rem; transition: all .3s; cursor: pointer; padding: 0; font-family: inherit }
+.svc-c:hover .svc-link { color: var(--accent2); gap: .7rem }
+
+/* PACKAGES */
+#packages { background: var(--bg2) }
+.pkg-g { display: grid; grid-template-columns: repeat(auto-fill,minmax(270px,1fr)); gap: 1.5rem; align-items: start }
+.pkg-c { background: var(--surface); border: 1px solid var(--bd); border-radius: 20px; padding: 2.25rem; transition: all .3s; position: relative; overflow: hidden }
+.pkg-c::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--grad); opacity: 0; transition: opacity .3s }
+.pkg-c:hover { border-color: rgba(124,106,247,.3); box-shadow: 0 20px 60px rgba(0,0,0,.45); transform: translateY(-4px) }
+.pkg-c:hover::before,.pkg-c.pop::before { opacity: 1 }
+.pkg-c.pop { background: linear-gradient(145deg,#1a1a35,#12122a); border-color: rgba(124,106,247,.4); box-shadow: 0 0 0 1px rgba(124,106,247,.18),0 20px 60px rgba(124,106,247,.12) }
+.pop-tag { position: absolute; top: 1.25rem; right: 1.25rem; background: var(--grad); color: white; font-size: .62rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; padding: .3rem .75rem; border-radius: 100px }
+.pkg-nm { font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink3); margin-bottom: .6rem }
+.pkg-pr { font-family: 'Cormorant Garamond', serif; font-size: 2.9rem; font-weight: 700; background: var(--grtxt); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1; margin-bottom: .3rem }
+.pkg-pr sub { font-size: 1.3rem; font-weight: 500 }
+.pkg-desc { font-size: .87rem; color: var(--ink2); margin-bottom: 1.75rem; padding-bottom: 1.75rem; border-bottom: 1px solid var(--bd); line-height: 1.6 }
+.pop .pkg-desc { border-color: rgba(255,255,255,.1) }
+.pkg-feats { display: flex; flex-direction: column; gap: .75rem; margin-bottom: 2rem }
+.pkg-feat { display: flex; align-items: flex-start; gap: .7rem; font-size: .9rem; color: var(--ink2) }
+.ck { width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; margin-top: 2px; background: rgba(124,106,247,.12); border: 1px solid rgba(124,106,247,.28); display: flex; align-items: center; justify-content: center; font-size: .58rem; color: var(--accent) }
+.pkg-btn { width: 100%; padding: .9rem; border-radius: 100px; font-size: .9rem; font-weight: 700; transition: all .25s; cursor: pointer; display: block; font-family: inherit; text-align: center; border: none }
+.pkg-bo { background: transparent; color: var(--ink); border: 1px solid var(--bd) }
+.pkg-bo:hover { border-color: rgba(255,255,255,.28); background: rgba(255,255,255,.06) }
+.pkg-bg { background: var(--grad); color: white; box-shadow: 0 4px 22px rgba(124,106,247,.38) }
+.pkg-bg:hover { box-shadow: 0 8px 36px rgba(124,106,247,.55); transform: translateY(-2px) }
+
+/* WHY */
+.why-g { display: grid; grid-template-columns: repeat(auto-fill,minmax(300px,1fr)); gap: 1.25rem }
+.why-c { background: var(--surface); border: 1px solid var(--bd); border-radius: var(--r); padding: 2rem; transition: all .3s }
+.why-c:hover { border-color: rgba(99,179,237,.28); transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,.35) }
+.why-n { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 700; background: var(--grtxt); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; opacity: .25; line-height: 1; margin-bottom: .75rem; transition: opacity .3s }
+.why-c:hover .why-n { opacity: .55 }
+.why-h { display: flex; align-items: center; gap: .75rem; margin-bottom: .85rem }
+.why-ico { width: 42px; height: 42px; border-radius: 11px; background: rgba(99,179,237,.08); border: 1px solid rgba(99,179,237,.18); display: flex; align-items: center; justify-content: center; font-size: 1.1rem }
+.why-c h3 { font-size: 1rem; margin-bottom: .35rem }
+.why-c p { font-size: .87rem }
+
+/* PORTFOLIO */
+#portfolio { background: var(--bg2) }
+.port-g { display: grid; grid-template-columns: repeat(auto-fill,minmax(320px,1fr)); gap: 1.25rem }
+.port-c { border-radius: var(--r); overflow: hidden; border: 1px solid var(--bd); background: var(--surface); transition: all .3s }
+.port-c:hover { border-color: rgba(255,255,255,.14); transform: translateY(-5px); box-shadow: 0 24px 70px rgba(0,0,0,.55) }
+.pth { aspect-ratio: 16/10; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden }
+.pg1{background:linear-gradient(135deg,#1a1a4e,#2d1b69)} .pg2{background:linear-gradient(135deg,#1a3a1a,#0d4a2d)} .pg3{background:linear-gradient(135deg,#3a1a0d,#4a2d0d)}
+.pg4{background:linear-gradient(135deg,#1a0d3a,#2d0d4a)} .pg5{background:linear-gradient(135deg,#0d2a3a,#0d3a4a)} .pg6{background:linear-gradient(135deg,#3a0d1a,#4a0d2d)}
+.pth::after { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,.3); opacity: 0; transition: opacity .3s }
+.port-c:hover .pth::after { opacity: 1 }
+.pico { font-size: 2.6rem; opacity: .55; position: relative; z-index: 1 }
+.pov { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 2; opacity: 0; transition: opacity .3s }
+.port-c:hover .pov { opacity: 1 }
+.pvw { background: rgba(255,255,255,.14); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.2); color: white; padding: .5rem 1.2rem; border-radius: 100px; font-size: .78rem; font-weight: 700 }
+.pinf { padding: 1.4rem }
+.pcat { font-size: .68rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: .35rem }
+.pinf h3 { font-size: 1rem; margin-bottom: .3rem }
+.pinf p { font-size: .84rem }
+
+/* PROCESS */
+.proc-g { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; position: relative }
+.proc-g::before { content: ''; position: absolute; top: 31px; left: calc(12.5% + 31px); right: calc(12.5% + 31px); height: 1px; background: linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent); opacity: .35; z-index: 0 }
+.proc-s { text-align: center; position: relative; z-index: 1 }
+.proc-n { width: 62px; height: 62px; border-radius: 50%; background: var(--surface); border: 1px solid rgba(124,106,247,.38); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 700; color: var(--accent); box-shadow: 0 0 20px rgba(124,106,247,.18); transition: all .3s }
+.proc-s:hover .proc-n { box-shadow: 0 0 32px rgba(124,106,247,.4); border-color: rgba(124,106,247,.6); transform: scale(1.06) }
+.proc-s h3 { font-size: 1rem; margin-bottom: .45rem }
+.proc-s p { font-size: .87rem }
+
+/* TESTIMONIALS */
+#testimonials { background: var(--bg2) }
+.tg { display: grid; grid-template-columns: repeat(auto-fill,minmax(320px,1fr)); gap: 1.25rem }
+.tc { background: var(--surface); border: 1px solid var(--bd); border-radius: var(--r); padding: 2rem; transition: all .3s; position: relative; overflow: hidden }
+.tc::before { content: '\201C'; position: absolute; top: -1.2rem; right: 1.5rem; font-family: 'Cormorant Garamond', serif; font-size: 9rem; font-weight: 700; color: rgba(124,106,247,.08); line-height: 1; pointer-events: none }
+.tc:hover { border-color: rgba(124,106,247,.22); box-shadow: 0 14px 44px rgba(0,0,0,.35); transform: translateY(-3px) }
+.ts { margin-bottom: 1rem; display: flex; gap: .2rem }
+.ts span { color: var(--accent3); font-size: .85rem }
+.tt { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 1.05rem; line-height: 1.7; color: var(--ink2); margin-bottom: 1.5rem; position: relative; z-index: 1 }
+.tau { display: flex; align-items: center; gap: .85rem }
+.tav { width: 42px; height: 42px; border-radius: 50%; background: var(--grad); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: .88rem; color: white; flex-shrink: 0 }
+.tan { font-weight: 700; font-size: .9rem; display: block; color: var(--ink) }
+.tar { font-size: .77rem; color: var(--ink3) }
+
+/* CTA BAND */
+#ctaband { padding-block: clamp(4rem,7vw,6.5rem); background: linear-gradient(135deg,#0f0f25,#1a1040 50%,#0d1a35); border-top: 1px solid var(--bd); border-bottom: 1px solid var(--bd); position: relative; overflow: hidden; text-align: center }
+#ctaband::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle,rgba(124,106,247,.14) 0%,transparent 70%); pointer-events: none }
+#ctaband h2,#ctaband p { position: relative; z-index: 1 }
+#ctaband p { max-width: 480px; margin: .9rem auto 2.25rem }
+.cta-btns { display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; position: relative; z-index: 1 }
+
+/* CONTACT */
+.cnt-g { display: grid; grid-template-columns: 1fr 1.5fr; gap: 5rem; align-items: start }
+.cnt-info h2 { margin: 1.25rem 0 1rem }
+.cnt-info > p { margin-bottom: 2rem }
+.cnt-row { display: flex; align-items: center; gap: .85rem; padding: 1rem 1.2rem; border-radius: 12px; background: var(--surface); border: 1px solid var(--bd); margin-bottom: .75rem; font-size: .9rem; font-weight: 500; transition: all .2s }
+.cnt-row:hover { border-color: rgba(99,179,237,.3) }
+.cnt-row a,.cnt-row span { color: var(--ink2); transition: color .2s }
+.cnt-row:hover a,.cnt-row:hover span { color: var(--accent2) }
+.cico { font-size: 1.05rem; flex-shrink: 0 }
+.cnt-tip { margin-top: 1.5rem; padding: 1.5rem; background: rgba(124,106,247,.07); border: 1px solid rgba(124,106,247,.18); border-radius: 14px }
+.cnt-tip .tp { font-size: .84rem; color: var(--accent); font-weight: 700; margin-bottom: .4rem }
+.cnt-tip p { font-size: .84rem }
+.fbox { background: var(--surface); border: 1px solid var(--bd); border-radius: 20px; padding: 2.5rem; transition: box-shadow .4s }
+.fbox h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.65rem; font-weight: 400; margin-bottom: 1.75rem }
+.f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem }
+.f-grp { display: flex; flex-direction: column; gap: .42rem; margin-bottom: 1rem }
+.f-grp label { font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ink3) }
+.f-grp input,.f-grp select,.f-grp textarea { padding: .85rem 1.1rem; background: var(--bg); border: 1.5px solid var(--bd); border-radius: 10px; font-family: inherit; font-size: .95rem; color: var(--ink); transition: border-color .2s,box-shadow .2s; outline: none; -webkit-appearance: none; width: 100% }
+.f-grp input:focus,.f-grp select:focus,.f-grp textarea:focus { border-color: rgba(124,106,247,.5); box-shadow: 0 0 0 3px rgba(124,106,247,.1) }
+.f-grp input::placeholder,.f-grp textarea::placeholder { color: var(--ink3) }
+.f-grp textarea { resize: vertical; min-height: 120px }
+.f-grp select option { background: #111120; color: var(--ink) }
+.f-err { color: #f87171; font-size: .76rem; margin-top: .25rem; display: none }
+.f-sub { width: 100%; padding: 1rem; border-radius: 100px; font-family: inherit; font-size: 1rem; font-weight: 700; background: var(--grad); color: white; cursor: pointer; box-shadow: 0 4px 24px rgba(124,106,247,.38); transition: all .25s; border: none; margin-top: .25rem }
+.f-sub:hover { box-shadow: 0 8px 36px rgba(124,106,247,.55); transform: translateY(-2px) }
+.f-ok { display: none; margin-top: 1rem; text-align: center; padding: 1rem; border-radius: 10px; background: rgba(74,222,128,.07); border: 1px solid rgba(74,222,128,.18); color: #4ade80; font-weight: 600; font-size: .9rem }
+
+/* FOOTER */
+footer { background: var(--bg2); border-top: 1px solid var(--bd); padding-block: 4rem 1.75rem }
+.ft-g { display: grid; grid-template-columns: 1.6fr repeat(3,1fr); gap: 3.5rem; margin-bottom: 3.5rem }
+.ft-brand p { color: var(--ink3); font-size: .87rem; margin: .95rem 0 1.5rem; max-width: 260px; line-height: 1.7 }
+.ft-logo { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 1.35rem; display: flex; align-items: center; gap: .5rem }
+.ft-soc { display: flex; gap: .6rem }
+.ft-sb { width: 36px; height: 36px; border-radius: 9px; background: var(--surface); border: 1px solid var(--bd); display: flex; align-items: center; justify-content: center; font-size: .82rem; transition: all .2s; cursor: pointer; color: var(--ink); font-weight: 700; text-decoration: none }
+.ft-sb:hover { background: var(--accent); border-color: var(--accent); color: white }
+.ft-col h4 { font-size: .7rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--ink3); margin-bottom: 1.2rem }
+.ft-col a { display: block; color: var(--ink2); font-size: .89rem; margin-bottom: .6rem; transition: color .2s }
+.ft-col a:hover { color: var(--ink) }
+.ft-bot { border-top: 1px solid var(--bd); padding-top: 1.75rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: .79rem; color: var(--ink3) }
+
+/* REVEAL */
+.rv { opacity: 0; transform: translateY(28px); transition: opacity .7s ease,transform .7s ease }
+.rv.vis { opacity: 1; transform: none }
+.d1{transition-delay:.1s} .d2{transition-delay:.19s} .d3{transition-delay:.28s} .d4{transition-delay:.37s}
+
+/* RESPONSIVE */
+@media(max-width:1024px) {
+  .ag { grid-template-columns: 1fr }
+  .av { max-width: 100%; aspect-ratio: unset; height: 280px; margin-bottom: 2rem }
+  .ft-g { grid-template-columns: 1fr 1fr }
+}
+@media(max-width:768px) {
+  .nav-links,.nav-act { display: none }
+  .ham { display: flex }
+  .proc-g { grid-template-columns: repeat(2,1fr) }
+  .proc-g::before { display: none }
+  .cnt-g { grid-template-columns: 1fr }
+  .hstats { flex-direction: column; max-width: 380px }
+  .hs { border-right: none; border-bottom: 1px solid var(--bd) }
+  .hs:last-child { border-bottom: none }
+}
+@media(max-width:520px) {
+  .hbtns { flex-direction: column; align-items: stretch }
+  .btn { justify-content: center }
+  .f-row { grid-template-columns: 1fr }
+  .proc-g { grid-template-columns: 1fr }
+  .ft-g { grid-template-columns: 1fr }
+  .ft-bot { flex-direction: column; text-align: center }
+  .cta-btns { flex-direction: column; align-items: stretch }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="W nav-i">
+    <a href="#" class="nav-logo"><div class="nd"></div>DV's Design Studio</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#packages">Packages</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-act">
+      <a href="#packages" class="btn bo" style="padding:.6rem 1.35rem;font-size:.85rem">View Packages</a>
+      <button class="btn bg" style="padding:.6rem 1.35rem;font-size:.85rem" onclick="goContact('')">Get Started</button>
+    </div>
+    <button class="ham" id="hamBtn" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mob" id="mobNav">
+  <a href="#about" onclick="closeMob()">About</a>
+  <a href="#services" onclick="closeMob()">Services</a>
+  <a href="#packages" onclick="closeMob()">Packages</a>
+  <a href="#portfolio" onclick="closeMob()">Portfolio</a>
+  <a href="#process" onclick="closeMob()">Process</a>
+  <a href="#testimonials" onclick="closeMob()">Testimonials</a>
+  <a href="#contact" onclick="closeMob()">Contact</a>
+  <button class="btn bg" onclick="closeMob();goContact('')" style="border-radius:100px;justify-content:center">Get Started &#8594;</button>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  <div class="hgrid"></div>
+  <div class="W" style="position:relative;z-index:2;width:100%">
+    <div class="hc">
+      <div class="hbadge rv"><div class="blink"></div>Available for projects &nbsp;&#183;&nbsp; Web &amp; LinkedIn Branding</div>
+      <h1 class="ht rv d1">Crafting <em>Simple</em> Yet<br/><strong class="gt">Stunning Designs</strong></h1>
+      <p class="hsub rv d2">We help small businesses, startups, consultants, and professionals build a powerful online presence &#8212; with clean, fast websites and LinkedIn branding that makes you genuinely stand out.</p>
+      <div class="hbtns rv d3">
+        <button class="btn bg" onclick="goContact('')">Get Your Website &#8594;</button>
+        <a href="#packages" class="btn bo">View Packages</a>
+      </div>
+      <div class="hstats rv d4">
+        <div class="hs"><span class="hsn">50+</span><div class="hsl">Projects Delivered</div></div>
+        <div class="hs"><span class="hsn">3&#8211;5</span><div class="hsl">Day Turnaround</div></div>
+        <div class="hs"><span class="hsn">100%</span><div class="hsl">Mobile Responsive</div></div>
+        <div class="hs"><span class="hsn">5&#9733;</span><div class="hsl">Client Rating</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="scue"><div class="sline"></div><span>Scroll</span></div>
+</section>
+
+<!-- MARQUEE -->
+<section id="mq">
+  <div class="mqt">
+    <span class="mqi"><span class="mqd">&#10022;</span>Static Websites</span><span class="mqi"><span class="mqd">&#10022;</span>Landing Pages</span><span class="mqi"><span class="mqd">&#10022;</span>Business Websites</span><span class="mqi"><span class="mqd">&#10022;</span>Portfolio Sites</span><span class="mqi"><span class="mqd">&#10022;</span>LinkedIn Branding</span><span class="mqi"><span class="mqd">&#10022;</span>Profile Optimization</span><span class="mqi"><span class="mqd">&#10022;</span>Company Page Setup</span><span class="mqi"><span class="mqd">&#10022;</span>Mobile Responsive</span><span class="mqi"><span class="mqd">&#10022;</span>Fast Delivery</span><span class="mqi"><span class="mqd">&#10022;</span>SEO Ready</span>
+    <span class="mqi"><span class="mqd">&#10022;</span>Static Websites</span><span class="mqi"><span class="mqd">&#10022;</span>Landing Pages</span><span class="mqi"><span class="mqd">&#10022;</span>Business Websites</span><span class="mqi"><span class="mqd">&#10022;</span>Portfolio Sites</span><span class="mqi"><span class="mqd">&#10022;</span>LinkedIn Branding</span><span class="mqi"><span class="mqd">&#10022;</span>Profile Optimization</span><span class="mqi"><span class="mqd">&#10022;</span>Company Page Setup</span><span class="mqi"><span class="mqd">&#10022;</span>Mobile Responsive</span><span class="mqi"><span class="mqd">&#10022;</span>Fast Delivery</span><span class="mqi"><span class="mqd">&#10022;</span>SEO Ready</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="W">
+    <div class="ag">
+      <div class="rv">
+        <div class="av">
+          <div class="avm"><div class="avg">
+            <div class="avt"><span class="ti">&#127760;</span>Web</div><div class="avt"><span class="ti">&#128241;</span>Mobile</div><div class="avt"><span class="ti">&#9889;</span>Fast</div>
+            <div class="avt"><span class="ti">&#128279;</span>LinkedIn</div><div class="avt"><span class="ti">&#127919;</span>Brand</div><div class="avt"><span class="ti">&#128200;</span>Growth</div>
+            <div class="avt"><span class="ti">&#127912;</span>UI/UX</div><div class="avt"><span class="ti">&#128737;</span>SEO</div><div class="avt"><span class="ti">&#10024;</span>Modern</div>
+          </div></div>
+          <div class="fbadge fb1"><span>&#9889;</span><div><span class="fbn">3&#8211;5</span><span class="fbs">Day Delivery</span></div></div>
+          <div class="fbadge fb2"><span>&#127942;</span><div><span class="fbn">50+</span><span class="fbs">Projects Done</span></div></div>
+        </div>
+      </div>
+      <div class="at rv d2">
+        <div class="chip">About Us</div>
+        <h2>Your Digital Presence <em>Partner</em></h2>
+        <p>At <strong style="color:var(--ink)">DV's Design Studio</strong>, we believe every small business and professional deserves a powerful online presence &#8212; without breaking the bank. We specialise in crafting clean, fast, and modern websites that help brands make a great first impression.</p>
+        <p>From static business websites to high-converting landing pages, and from LinkedIn profile optimization to full company page setup &#8212; we provide end-to-end digital branding support tailored for small businesses, startups, consultants, and professionals.</p>
+        <p>Our philosophy: <strong style="color:var(--ink)">simplicity, performance,</strong> and <strong style="color:var(--ink)">innovation</strong> &#8212; giving you a website that looks stunning, loads fast, and drives real results.</p>
+        <div class="pills"><span class="pill">Web Development</span><span class="pill">Landing Pages</span><span class="pill">LinkedIn Branding</span><span class="pill">Mobile First</span><span class="pill">Fast Delivery</span><span class="pill">SEO Basics</span><span class="pill">Modern Design</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="W">
+    <div class="sh rv"><div class="chip">What We Offer</div><h2>Services Built for <em>Your</em> Business</h2><p>From beautiful websites to LinkedIn branding &#8212; everything you need to stand out online.</p></div>
+    <div class="svc-g">
+      <div class="svc-c rv"><div class="svc-ico">&#127760;</div><h3>Static Website Development</h3><p>Clean, fast-loading static websites built with HTML, CSS &amp; JS &#8212; optimized for speed, performance, and easy maintenance.</p><button class="svc-link" onclick="goContact('Starter Website – ₹3,999')">Get this service &#8594;</button></div>
+      <div class="svc-c rv d1"><div class="svc-ico">&#127919;</div><h3>Landing Page Design</h3><p>High-converting landing pages designed to capture leads, run campaigns, and grow your business with compelling calls-to-action.</p><button class="svc-link" onclick="goContact('Landing Page – ₹4,999')">Get this service &#8594;</button></div>
+      <div class="svc-c rv d2"><div class="svc-ico">&#127962;</div><h3>Business Website Design</h3><p>Professional multi-page business websites with modern UI, contact forms, Google Maps integration, and SEO-ready structure.</p><button class="svc-link" onclick="goContact('Business Website – ₹7,999')">Get this service &#8594;</button></div>
+      <div class="svc-c rv"><div class="svc-ico">&#128188;</div><h3>Portfolio Websites</h3><p>Showcase your work and skills with a stunning personal or professional portfolio that leaves a lasting impression on every visitor.</p><button class="svc-link" onclick="goContact('Starter Website – ₹3,999')">Get this service &#8594;</button></div>
+      <div class="svc-c rv d1"><div class="svc-ico">&#128279;</div><h3>LinkedIn Profile Optimization</h3><p>Transform your LinkedIn into a powerful personal brand &#8212; compelling headline, summary, and keyword optimization for maximum visibility.</p><button class="svc-link" onclick="goContact('LinkedIn Profile Optimization')">Get this service &#8594;</button></div>
+      <div class="svc-c rv d2"><div class="svc-ico">&#127959;</div><h3>LinkedIn Company Page Setup</h3><p>Set up and optimize your LinkedIn company page to attract followers, build credibility, and generate real B2B leads for your business.</p><button class="svc-link" onclick="goContact('LinkedIn Company Page Setup')">Get this service &#8594;</button></div>
+      <div class="svc-c rv"><div class="svc-ico">&#10024;</div><h3>LinkedIn Branding for Businesses</h3><p>Custom banners, branded post templates, and a content strategy to build a consistent, professional LinkedIn presence that converts.</p><button class="svc-link" onclick="goContact('Website + LinkedIn Presence – ₹12,999')">Get this service &#8594;</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section id="packages">
+  <div class="W">
+    <div class="sh rv"><div class="chip">Pricing</div><h2>Simple, Transparent <em>Packages</em></h2><p>No hidden fees. No surprises. Pick the package that fits your needs and budget.</p></div>
+    <div class="pkg-g">
+      <div class="pkg-c rv">
+        <div class="pkg-nm">Starter Website</div><div class="pkg-pr"><sub>&#8377;</sub>3,999</div>
+        <p class="pkg-desc">Perfect for individuals &amp; small businesses taking their first step online.</p>
+        <ul class="pkg-feats"><li class="pkg-feat"><span class="ck">&#10003;</span>3 page static website</li><li class="pkg-feat"><span class="ck">&#10003;</span>Mobile responsive design</li><li class="pkg-feat"><span class="ck">&#10003;</span>Contact form</li><li class="pkg-feat"><span class="ck">&#10003;</span>Fast loading website</li><li class="pkg-feat"><span class="ck">&#10003;</span>Basic SEO setup</li></ul>
+        <button class="pkg-btn pkg-bo" onclick="goContact('Starter Website – ₹3,999')">Get Started &#8594;</button>
+      </div>
+      <div class="pkg-c rv d1">
+        <div class="pkg-nm">Landing Page</div><div class="pkg-pr"><sub>&#8377;</sub>4,999</div>
+        <p class="pkg-desc">Designed to convert visitors into leads for your marketing campaigns.</p>
+        <ul class="pkg-feats"><li class="pkg-feat"><span class="ck">&#10003;</span>High-converting landing page</li><li class="pkg-feat"><span class="ck">&#10003;</span>Mobile responsive</li><li class="pkg-feat"><span class="ck">&#10003;</span>Lead capture form</li><li class="pkg-feat"><span class="ck">&#10003;</span>Optimized for campaigns</li><li class="pkg-feat"><span class="ck">&#10003;</span>Fast delivery</li></ul>
+        <button class="pkg-btn pkg-bo" onclick="goContact('Landing Page – ₹4,999')">Get Started &#8594;</button>
+      </div>
+      <div class="pkg-c pop rv d2">
+        <div class="pop-tag">Most Popular</div>
+        <div class="pkg-nm">Business Website</div><div class="pkg-pr"><sub>&#8377;</sub>7,999</div>
+        <p class="pkg-desc" style="border-color:rgba(255,255,255,.1)">A complete professional website for established businesses &amp; growing brands.</p>
+        <ul class="pkg-feats"><li class="pkg-feat"><span class="ck">&#10003;</span>Up to 5 pages</li><li class="pkg-feat"><span class="ck">&#10003;</span>Responsive design</li><li class="pkg-feat"><span class="ck">&#10003;</span>Contact forms</li><li class="pkg-feat"><span class="ck">&#10003;</span>Google Maps integration</li><li class="pkg-feat"><span class="ck">&#10003;</span>Basic SEO optimization</li><li class="pkg-feat"><span class="ck">&#10003;</span>Modern UI layout</li></ul>
+        <button class="pkg-btn pkg-bg" onclick="goContact('Business Website – ₹7,999')">Get Started &#8594;</button>
+      </div>
+      <div class="pkg-c rv d3">
+        <div class="pkg-nm">Website + LinkedIn Presence</div><div class="pkg-pr"><sub>&#8377;</sub>12,999</div>
+        <p class="pkg-desc">The complete digital presence &#8212; website + full LinkedIn branding bundle.</p>
+        <ul class="pkg-feats"><li class="pkg-feat"><span class="ck">&#10003;</span>5 page professional website</li><li class="pkg-feat"><span class="ck">&#10003;</span>LinkedIn profile optimization</li><li class="pkg-feat"><span class="ck">&#10003;</span>LinkedIn company page setup</li><li class="pkg-feat"><span class="ck">&#10003;</span>Custom LinkedIn banner</li><li class="pkg-feat"><span class="ck">&#10003;</span>5 branded LinkedIn posts</li><li class="pkg-feat"><span class="ck">&#10003;</span>Content strategy guidance</li></ul>
+        <button class="pkg-btn pkg-bo" onclick="goContact('Website + LinkedIn Presence – ₹12,999')">Get Started &#8594;</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="W">
+    <div class="sh rv"><div class="chip">Why Us</div><h2>Why Choose <em>DV's Design Studio?</em></h2><p>We understand what small businesses actually need &#8212; and we deliver exactly that, on time and on budget.</p></div>
+    <div class="why-g">
+      <div class="why-c rv"><div class="why-n">01</div><div class="why-h"><div class="why-ico">&#128176;</div><h3>Affordable for Small Businesses</h3></div><p>Professional quality at prices specifically designed for small businesses and solo professionals.</p></div>
+      <div class="why-c rv d1"><div class="why-n">02</div><div class="why-h"><div class="why-ico">&#9889;</div><h3>Fast Delivery</h3></div><p>Most projects delivered in 3&#8211;5 working days. No long waits, no delays, no excuses.</p></div>
+      <div class="why-c rv d2"><div class="why-n">03</div><div class="why-h"><div class="why-ico">&#127912;</div><h3>Clean Modern Design</h3></div><p>Every website is built with a fresh, modern aesthetic that makes your brand genuinely stand out.</p></div>
+      <div class="why-c rv"><div class="why-n">04</div><div class="why-h"><div class="why-ico">&#128241;</div><h3>Mobile Optimized</h3></div><p>100% responsive designs that look perfect and work flawlessly on every device and screen size.</p></div>
+      <div class="why-c rv d1"><div class="why-n">05</div><div class="why-h"><div class="why-ico">&#128640;</div><h3>Built for Performance</h3></div><p>Lightweight, fast-loading code that ensures great user experience and better search rankings.</p></div>
+      <div class="why-c rv d2"><div class="why-n">06</div><div class="why-h"><div class="why-ico">&#129309;</div><h3>Personal Support</h3></div><p>Direct, honest communication throughout &#8212; no middlemen, no templates, just real collaboration.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="W">
+    <div class="sh rv"><div class="chip">Portfolio</div><h2>Recent <em>Work</em></h2><p>A selection of websites and branding projects. Replace these placeholders with your actual project screenshots.</p></div>
+    <div class="port-g">
+      <div class="port-c rv"><div class="pth pg1"><div class="pico">&#127962;</div><div class="pov"><div class="pvw">View Project</div></div></div><div class="pinf"><div class="pcat">Business Website</div><h3>Small Business Site</h3><p>5-page website with contact form and Google Maps.</p></div></div>
+      <div class="port-c rv d1"><div class="pth pg2"><div class="pico">&#127919;</div><div class="pov"><div class="pvw">View Project</div></div></div><div class="pinf"><div class="pcat">Landing Page</div><h3>Campaign Landing Page</h3><p>High-converting page with lead capture and CTAs.</p></div></div>
+      <div class="port-c rv d2"><div class="pth pg3"><div class="pico">&#128188;</div><div class="pov"><div class="pvw">View Project</div></div></div><div class="pinf"><div class="pcat">Portfolio</div><h3>Consultant Portfolio</h3><p>Personal portfolio showcasing projects and skills.</p></div></div>
+      <div class="port-c rv"><div class="pth pg4"><div class="pico">&#128279;</div><div class="pov"><div class="pvw">View Project</div></div></div><div class="pinf"><div class="pcat">LinkedIn Branding</div><h3>LinkedIn Presence Package</h3><p>Profile optimization, banner, and branded posts.</p></div></div>
+      <div class="port-c rv d1"><div class="pth pg5"><div class="pico">&#127760;</div><div class="pov"><div class="pvw">View Project</div></div></div><div class="pinf"><div class="pcat">Startup</div><h3>Startup Website</h3><p>Modern, minimal site for a product-focused brand.</p></div></div>
+      <div class="port-c rv d2"><div class="pth pg6"><div class="pico">&#128203;</div><div class="pov"><div class="pvw">View Project</div></div></div><div class="pinf"><div class="pcat">Services</div><h3>Professional Services Site</h3><p>Clean services website for a local business.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="W">
+    <div class="sh rv"><div class="chip">How It Works</div><h2>From Idea to Live in <em>4 Steps</em></h2><p>A simple, transparent process designed to get your website live fast and without any hassle.</p></div>
+    <div class="proc-g">
+      <div class="proc-s rv"><div class="proc-n">01</div><h3>Share Requirements</h3><p>Tell us about your business, goals, and needs. We guide you through a simple brief.</p></div>
+      <div class="proc-s rv d1"><div class="proc-n">02</div><h3>Design &amp; Development</h3><p>We design and build your site with clean code, modern UI, and all features you need.</p></div>
+      <div class="proc-s rv d2"><div class="proc-n">03</div><h3>Review &amp; Revisions</h3><p>Review the work, share feedback, and we refine until you are completely satisfied.</p></div>
+      <div class="proc-s rv d3"><div class="proc-n">04</div><h3>Launch Your Website</h3><p>We deliver all files ready to deploy with full guidance on hosting and going live.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="W">
+    <div class="sh rv"><div class="chip">Testimonials</div><h2>What Clients <em>Say</em></h2><p>Don't just take our word for it &#8212; here's what people say about working with us.</p></div>
+    <div class="tg">
+      <div class="tc rv"><div class="ts"><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span></div><p class="tt">&#8220;DV's Design Studio built our business website in under a week. It looks incredibly professional and we've already received compliments from clients. Highly recommended for any small business!&#8221;</p><div class="tau"><div class="tav">RK</div><div><span class="tan">Rajesh K.</span><span class="tar">Founder, Local Retail Business</span></div></div></div>
+      <div class="tc rv d1"><div class="ts"><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span></div><p class="tt">&#8220;The landing page they designed doubled our lead conversions overnight. Clean, fast, and exactly what we needed. Incredible value for the price &#8212; truly exceptional work all around.&#8221;</p><div class="tau"><div class="tav">PM</div><div><span class="tan">Priya M.</span><span class="tar">Marketing Consultant</span></div></div></div>
+      <div class="tc rv d2"><div class="ts"><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span></div><p class="tt">&#8220;I got the Website + LinkedIn package and the results have been amazing. Profile views increased 3x and I've had multiple inbound business inquiries. Best investment I made this year.&#8221;</p><div class="tau"><div class="tav">AS</div><div><span class="tan">Arjun S.</span><span class="tar">Independent Consultant</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section id="ctaband">
+  <div class="W">
+    <div class="chip rv" style="margin-bottom:1.5rem">Ready to Start?</div>
+    <h2 class="rv d1">Let's Build Something <span class="gt">Remarkable</span></h2>
+    <p class="rv d2">Your next chapter starts with a great website. Let's make it happen &#8212; fast, beautiful, and affordable.</p>
+    <div class="cta-btns rv d3">
+      <button class="btn bg" onclick="goContact('')">Start Your Project &#8594;</button>
+      <a href="#packages" class="btn bo">See All Packages</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="W">
+    <div class="cnt-g">
+      <div class="cnt-info rv">
+        <div class="chip">Get In Touch</div>
+        <h2>Let's Build<br/><em>Together</em></h2>
+        <p>Ready to take your digital presence to the next level? Fill out the form and we'll get back to you within 24 hours.</p>
+        <div class="cnt-row"><span class="cico">&#128231;</span><a href="mailto:hello.designwithdv@gmail.com">hello.designwithdv@gmail.com</a></div>
+        <div class="cnt-row"><span class="cico">&#128279;</span><a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener">linkedin.com/in/dvsdesignstudio</a></div>
+        <div class="cnt-row"><span class="cico">&#9203;</span><span>Response within 24 hours</span></div>
+        <div class="cnt-tip"><p class="tp">&#128161; Not sure which package to pick?</p><p>Just describe your project and we'll recommend the best option for your needs and budget.</p></div>
+      </div>
+      <div class="fbox rv d2" id="formBox">
+        <h3>Send a Message</h3>
+        <div class="f-row">
+          <div class="f-grp">
+            <label for="inp-name">Your Name</label>
+            <input type="text" id="inp-name" placeholder="Rajesh Kumar" autocomplete="name"/>
+            <span class="f-err" id="err-name">Please enter your name.</span>
+          </div>
+          <div class="f-grp">
+            <label for="inp-email">Email Address</label>
+            <input type="email" id="inp-email" placeholder="rajesh@example.com" autocomplete="email"/>
+            <span class="f-err" id="err-email">Please enter a valid email address.</span>
+          </div>
+        </div>
+        <div class="f-grp">
+          <label for="inp-service">Service Interested In</label>
+          <select id="inp-service">
+            <option value="">Select a service&#8230;</option>
+            <option value="Starter Website – ₹3,999">Starter Website &#8211; &#8377;3,999</option>
+            <option value="Landing Page – ₹4,999">Landing Page &#8211; &#8377;4,999</option>
+            <option value="Business Website – ₹7,999">Business Website &#8211; &#8377;7,999</option>
+            <option value="Website + LinkedIn Presence – ₹12,999">Website + LinkedIn Presence &#8211; &#8377;12,999</option>
+            <option value="LinkedIn Profile Optimization">LinkedIn Profile Optimization</option>
+            <option value="LinkedIn Company Page Setup">LinkedIn Company Page Setup</option>
+            <option value="Other / Not Sure Yet">Other / Not Sure Yet</option>
+          </select>
+        </div>
+        <div class="f-grp">
+          <label for="inp-msg">Your Message</label>
+          <textarea id="inp-msg" placeholder="Tell us about your business and what you need&#8230;"></textarea>
+        </div>
+        <button class="f-sub" onclick="submitForm()">Send Message &#8594;</button>
+        <div class="f-ok" id="form-ok">&#9989; Your email client is opening&#8230; We'll reply within 24 hours!</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="W">
+    <div class="ft-g">
+      <div class="ft-brand">
+        <div class="ft-logo"><div class="nd"></div>DV's Design Studio</div>
+        <p>Crafting simple yet stunning designs for web and mobile. Helping brands stand out with simplicity and innovation.</p>
+        <div class="ft-soc">
+          <a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener" class="ft-sb" title="LinkedIn">in</a>
+          <a href="mailto:hello.designwithdv@gmail.com" class="ft-sb" title="Email">@</a>
+        </div>
+      </div>
+      <div class="ft-col"><h4>Services</h4><a href="#services">Static Websites</a><a href="#services">Landing Pages</a><a href="#services">Business Websites</a><a href="#services">Portfolio Sites</a><a href="#services">LinkedIn Branding</a></div>
+      <div class="ft-col"><h4>Packages</h4><a href="#packages">Starter &#8211; &#8377;3,999</a><a href="#packages">Landing Page &#8211; &#8377;4,999</a><a href="#packages">Business &#8211; &#8377;7,999</a><a href="#packages">Website + LinkedIn &#8211; &#8377;12,999</a></div>
+      <div class="ft-col"><h4>Company</h4><a href="#about">About</a><a href="#portfolio">Portfolio</a><a href="#process">Process</a><a href="#testimonials">Testimonials</a><a href="#contact">Contact</a></div>
+    </div>
+    <div class="ft-bot"><span>&#169; 2026 DV's Design Studio. All rights reserved.</span><span>Crafted with &#9829; for small businesses &amp; professionals</span></div>
+  </div>
+</footer>
+
+<script>
+/* NAV SCROLL */
+var nav = document.getElementById('nav');
+window.addEventListener('scroll', function() {
+  nav.classList.toggle('sc', window.scrollY > 30);
+}, { passive: true });
+
+/* MOBILE MENU */
+var hamBtn = document.getElementById('hamBtn');
+var mobNav = document.getElementById('mobNav');
+hamBtn.addEventListener('click', function() { mobNav.classList.toggle('open'); });
+function closeMob() { mobNav.classList.remove('open'); }
+
+/* SCROLL REVEAL */
+var revEls = document.querySelectorAll('.rv');
+var revObs = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (e.isIntersecting) { e.target.classList.add('vis'); revObs.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+revEls.forEach(function(el) { revObs.observe(el); });
+
+/* ACTIVE NAV */
+var navSecs  = document.querySelectorAll('section[id]');
+var navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', function() {
+  var cur = '';
+  navSecs.forEach(function(s) { if (window.scrollY >= s.offsetTop - 130) cur = s.id; });
+  navLinks.forEach(function(a) { a.classList.toggle('active', a.getAttribute('href') === '#' + cur); });
+}, { passive: true });
+
+/* goContact — called by every CTA button
+   1. Scrolls smoothly to #contact
+   2. Pre-selects the matching dropdown option
+   3. Glows the form card briefly                */
+function goContact(svc) {
+  document.getElementById('contact').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  setTimeout(function() {
+    if (svc) {
+      var sel = document.getElementById('inp-service');
+      for (var i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].value === svc) { sel.selectedIndex = i; break; }
+      }
+    }
+    var box = document.getElementById('formBox');
+    box.style.boxShadow = '0 0 0 2px #7c6af7, 0 20px 60px rgba(124,106,247,.35)';
+    setTimeout(function() { box.style.boxShadow = ''; }, 1600);
+    var n = document.getElementById('inp-name');
+    if (n && !n.value) n.focus();
+  }, 650);
+}
+
+/* submitForm — validates then opens email client via mailto */
+function submitForm() {
+  var name    = document.getElementById('inp-name').value.trim();
+  var email   = document.getElementById('inp-email').value.trim();
+  var service = document.getElementById('inp-service').value;
+  var msg     = document.getElementById('inp-msg').value.trim();
+
+  clearErrors();
+
+  var ok = true;
+  if (!name)  { markErr('inp-name',  'err-name');  ok = false; }
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { markErr('inp-email', 'err-email'); ok = false; }
+  if (!ok) return;
+
+  var to   = 'hello.designwithdv@gmail.com';
+  var subj = 'New Enquiry - DV Design Studio' + (service ? ' | ' + service : '');
+  var body = 'Hi,\n\nName: ' + name + '\nEmail: ' + email
+           + (service ? '\nService: ' + service : '')
+           + (msg ? '\n\nMessage:\n' + msg : '')
+           + '\n\n---\nSent from dvsdesignstudio.com';
+
+  var link = 'mailto:' + to + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+
+  /* Use window.open for better iframe/browser compat */
+  window.open(link, '_self');
+
+  document.getElementById('form-ok').style.display = 'block';
+
+  setTimeout(function() {
+    document.getElementById('inp-name').value = '';
+    document.getElementById('inp-email').value = '';
+    document.getElementById('inp-service').selectedIndex = 0;
+    document.getElementById('inp-msg').value = '';
+    document.getElementById('form-ok').style.display = 'none';
+  }, 6000);
+}
+
+function markErr(inp, err) {
+  var i = document.getElementById(inp), e = document.getElementById(err);
+  if (i) { i.style.borderColor = '#f87171'; i.style.boxShadow = '0 0 0 3px rgba(248,113,113,.15)'; i.focus(); }
+  if (e) e.style.display = 'block';
+  if (i) i.addEventListener('input', function() {
+    i.style.borderColor = ''; i.style.boxShadow = '';
+    if (e) e.style.display = 'none';
+  }, { once: true });
+}
+
+function clearErrors() {
+  ['err-name','err-email'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.style.display = 'none';
+  });
+  ['inp-name','inp-email'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) { el.style.borderColor = ''; el.style.boxShadow = ''; }
+  });
+}
+</script>
+</body>
+</html>
